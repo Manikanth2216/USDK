@@ -35,7 +35,8 @@ USDK/
 ├── adminapp/             # Core application views, URL routes, and models
 ├── templates/            # HTML templates for customer and admin views
 ├── static/               # CSS, JavaScript, and static assets
-├── media/                # Uploaded menu item images
+├── media/                # Uploaded store item images
+├── usdk.sql              # MySQL database schema and demo seed data
 └── manage.py             # Django CLI entry point
 ```
 
@@ -57,8 +58,12 @@ USDK/
    pip install django==4.1.7 mysql-connector-python
    ```
 
-3. **Configure MySQL:**
-   * Ensure a local MySQL server is running and update the database connection details in `adminapp/views.py` if needed.
+3. **Set up MySQL:**
+   * Ensure a local MySQL server is running, then import `usdk.sql` (creates the `usdk` database, tables, and demo accounts: admin `admin` / `admin123`, customer `customer1` / `password1`):
+     ```bash
+     mysql -u root -p < usdk.sql
+     ```
+   * Update the MySQL connection details in `adminapp/views.py` if your local username/password differs from `root` / empty password.
 
 4. **Run the development server:**
    ```bash
